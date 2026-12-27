@@ -9,12 +9,23 @@ const navLinks = [
   { label: 'FAQ', href: '#faq' },
 ];
 
+function NavLink({ link }) {
+  return (
+    <a
+      href={link.href}
+      className="font-body text-[13px] font-semibold uppercase tracking-[0.08em] text-berry/85 hover:text-brand-deep transition-colors"
+    >
+      {link.label}
+    </a>
+  );
+}
+
 export default function Header({ onGetQuote }) {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
 
-  // Over the hero the bar is part of the dark panel; past it, it condenses and
-  // picks up an edge so it reads as a bar floating over the light page.
+  // Logo left, links centred, Book now right. Over the hero the bar is part of the paper ground; past it, it condenses
+  // and picks up an edge so it reads as a bar floating over the page.
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 40);
     onScroll();
@@ -24,78 +35,71 @@ export default function Header({ onGetQuote }) {
 
   return (
     <header
-      className={`bg-brand/95 backdrop-blur-md sticky top-0 z-40 transition-shadow duration-300 ${
-        scrolled ? 'shadow-[0_1px_0_rgba(33,26,25,0.15),0_8px_24px_-12px_rgba(33,26,25,0.45)]' : ''
+      className={`bg-paper/95 backdrop-blur-md sticky top-0 z-40 transition-shadow duration-300 ${
+        scrolled ? 'shadow-[0_1px_0_rgba(51,21,43,0.08),0_8px_24px_-12px_rgba(51,21,43,0.25)]' : ''
       }`}
     >
       <nav
-        className={`max-w-6xl mx-auto px-5 sm:px-8 flex items-center justify-between gap-4 transition-[height] duration-300 ease-out ${
-          scrolled ? 'h-14 sm:h-16' : 'h-16 sm:h-20'
+        className={`max-w-7xl mx-auto px-5 sm:px-8 flex lg:grid lg:grid-cols-[1fr_auto_1fr] items-center justify-between gap-6 transition-[height] duration-300 ease-out ${
+          scrolled ? 'h-16 lg:h-20' : 'h-20 lg:h-24'
         }`}
       >
-        <a href="#" className="flex items-center gap-2.5 shrink-0">
-          <PaletteIcon className="w-6 h-6 text-white" />
-          <span className="font-body text-[13px] sm:text-sm font-extrabold uppercase tracking-[0.14em] text-white">
-            Face Painting <span className="text-white/60">CA</span>
+        <a href="#" className="flex items-center gap-2.5 lg:gap-3 shrink-0 text-berry">
+          <PaletteIcon
+            className={`text-berry transition-all duration-300 ${scrolled ? 'w-6 h-6 lg:w-8 lg:h-8' : 'w-7 h-7 lg:w-10 lg:h-10'}`}
+          />
+          <span className="font-display font-bold text-lg lg:text-xl leading-[1.05]">
+            Face Painting
+            <br className="hidden lg:block" />
+            <span className="lg:hidden"> </span>California
           </span>
         </a>
 
-        <div className="hidden md:flex items-center gap-7 lg:gap-9">
-          {navLinks.map((link) => (
-            <a
-              key={link.href}
-              href={link.href}
-              className="font-body text-[15px] font-medium text-white/80 hover:text-white transition-colors"
-            >
-              {link.label}
-            </a>
-          ))}
+        <div className="hidden lg:flex items-center justify-center gap-9">
+          {navLinks.map((link) => <NavLink key={link.href} link={link} />)}
         </div>
 
-        <div className="flex items-center gap-4">
-          <a
-            href="tel:4159919374"
-            className="hidden lg:block font-body text-[15px] font-semibold text-white/90 hover:text-white transition-colors"
+        <div className="flex items-center justify-end">
+          <button
+            onClick={onGetQuote}
+            className="hidden lg:inline-flex btn !rounded-full !px-7 !py-3 !text-[13px] uppercase tracking-[0.08em] bg-brand text-white hover:bg-brand-dark shadow-lift"
           >
-            415-991-9374
-          </a>
-          <button onClick={onGetQuote} className="hidden md:inline-flex btn !px-5 !py-2.5 !text-sm bg-ink text-white hover:bg-ink-soft">
-            Check a date
+            Book now
           </button>
 
           <button
             onClick={() => setIsMenuOpen(!isMenuOpen)}
-            className="md:hidden flex flex-col gap-[5px] p-2.5 -mr-2.5"
+            className="lg:hidden flex flex-col gap-[5px] p-2.5 -mr-2.5"
             aria-label="Toggle menu"
             aria-expanded={isMenuOpen}
           >
-            <span className={`block w-5 h-[1.5px] bg-white transition-all ${isMenuOpen ? 'rotate-45 translate-y-[6.5px]' : ''}`} />
-            <span className={`block w-5 h-[1.5px] bg-white transition-all ${isMenuOpen ? 'opacity-0' : ''}`} />
-            <span className={`block w-5 h-[1.5px] bg-white transition-all ${isMenuOpen ? '-rotate-45 -translate-y-[6.5px]' : ''}`} />
+            <span className={`block w-5 h-[1.5px] bg-berry transition-all ${isMenuOpen ? 'rotate-45 translate-y-[6.5px]' : ''}`} />
+            <span className={`block w-5 h-[1.5px] bg-berry transition-all ${isMenuOpen ? 'opacity-0' : ''}`} />
+            <span className={`block w-5 h-[1.5px] bg-berry transition-all ${isMenuOpen ? '-rotate-45 -translate-y-[6.5px]' : ''}`} />
           </button>
         </div>
       </nav>
 
       {isMenuOpen && (
-        <div className="md:hidden bg-brand border-t border-white/20 px-5 py-4 animate-menu-in">
+        <div className="lg:hidden bg-paper border-t border-berry/10 px-5 py-4 animate-menu-in">
           {navLinks.map((link) => (
             <a
               key={link.href}
               href={link.href}
               onClick={() => setIsMenuOpen(false)}
-              className="block font-body font-medium text-white/85 py-3 border-b border-white/20"
+              className="block font-body font-medium text-berry/85 py-3 border-b border-berry/10"
             >
               {link.label}
             </a>
           ))}
-          <a href="tel:4159919374" className="block font-body font-semibold text-white py-3 border-b border-white/20">
+          <a href="tel:4159919374" className="block font-body font-semibold text-berry py-3 border-b border-berry/10">
             415-991-9374
           </a>
           <button
             onClick={() => { setIsMenuOpen(false); onGetQuote(); }}
-            className="btn w-full mt-4 bg-ink text-white hover:bg-ink-soft"
+            className="btn w-full mt-4 !rounded-full bg-brand text-white hover:bg-brand-dark"
           >
-            Check a date
+            Book now
           </button>
         </div>
       )}

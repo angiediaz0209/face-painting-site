@@ -26,6 +26,14 @@ export default {
         // sections as atmosphere rather than as a detail fighting the image.
         shade: '#2A1B18',
 
+        // Hero and header palette: warm paper ground, deep berry ink for the
+        // headline and nav, sun yellow for the brush underline and sparkles
+        // (decoration only — too light to be text).
+        paper: '#FCF5EA',
+        berry: '#33152B',
+        'berry-soft': '#4A2440',
+        sun: '#F5C431',
+
         // Aliases, so any stray reference still lands on-palette.
         clay: '#E85555',
         'clay-dark': '#A53A32',

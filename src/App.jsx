@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef } from 'react';
+import { useState } from 'react';
 import Header from './components/Header';
 import Gallery from './components/Gallery';
 import Services from './components/Services';
@@ -9,15 +9,25 @@ import FAQ from './components/FAQ';
 import Contact from './components/Contact';
 import ChatWidget from './components/ChatWidget';
 import Reveal from './components/Reveal';
-import ScrollVideo from './components/ScrollVideo';
-import { MessageIcon, PaletteIcon } from './components/Icons';
-import heroImg from './assets/us/face-painting-ca.png';
+import { MessageIcon, PaletteIcon, CalendarIcon, PlayIcon, InstagramIcon, MapPinIcon } from './components/Icons';
+import heroIllustration from './assets/us/hero-illustration.webp';
 
+// Hand-drawn accents from the mockup. Decorative, so hidden from screen readers.
+function BrushUnderline({ className }) {
+  return (
+    <svg className={className} viewBox="0 0 300 16" fill="none" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M4 11C70 4 180 2 296 8" stroke="currentColor" strokeWidth="6" strokeLinecap="round" />
+    </svg>
+  );
+}
 
-// Scroll-scrubbed hero clip. Set this to the file's path once it exists in
-// public/ — e.g. '/hero-loop.mp4'. Left null so the site doesn't request a file
-// that isn't there; the blurred still is the backdrop until then.
-const HERO_VIDEO = null;
+function Sparks({ className }) {
+  return (
+    <svg className={className} viewBox="0 0 40 40" fill="none" aria-hidden="true">
+      <path d="M8 22 13 6M20 26 31 13M23 35 37 32" stroke="currentColor" strokeWidth="4" strokeLinecap="round" />
+    </svg>
+  );
+}
 
 // Facts worth stating plainly, straight under the hero.
 const facts = [
@@ -28,61 +38,6 @@ const facts = [
 
 export default function App() {
   const [isChatOpen, setIsChatOpen] = useState(false);
-  const heroRef = useRef(null);
-  const heroBgRef = useRef(null);
-  const heroContentRef = useRef(null);
-
-  // Hero parallax: the blurred backdrop drifts slower than the page and the
-  // headline lifts away as you leave. Transform and opacity only, so it stays
-  // on the compositor, and it stops doing work once the hero is off screen.
-  useEffect(() => {
-    if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return;
-
-    // Distance over which the headline fades: measured so it only reaches zero
-    // once the block has actually left through the top of the screen. A fixed
-    // number leaves the buttons invisible but still on screen on tall phones.
-    let fadeOver = 1;
-    const measure = () => {
-      const el = heroContentRef.current;
-      if (!el) return;
-      const prev = el.style.transform;
-      el.style.transform = 'none';
-      const rect = el.getBoundingClientRect();
-      fadeOver = Math.max(1, rect.top + window.scrollY + rect.height);
-      el.style.transform = prev;
-    };
-
-    let frame = 0;
-    const update = () => {
-      frame = 0;
-      const y = window.scrollY;
-      if (y > window.innerHeight * 1.5) return;
-      if (heroBgRef.current) {
-        heroBgRef.current.style.transform = `translate3d(0, ${y * 0.28}px, 0) scale(1.18)`;
-      }
-      if (heroContentRef.current) {
-        heroContentRef.current.style.transform = `translate3d(0, ${y * 0.14}px, 0)`;
-        heroContentRef.current.style.opacity = String(Math.max(0, 1 - y / fadeOver));
-      }
-    };
-    const schedule = () => {
-      if (!frame) frame = requestAnimationFrame(update);
-    };
-    const onResize = () => {
-      measure();
-      schedule();
-    };
-
-    measure();
-    update();
-    window.addEventListener('scroll', schedule, { passive: true });
-    window.addEventListener('resize', onResize);
-    return () => {
-      window.removeEventListener('scroll', schedule);
-      window.removeEventListener('resize', onResize);
-      if (frame) cancelAnimationFrame(frame);
-    };
-  }, []);
 
   // Booking happens entirely inside Sky's chat, so every booking entry point on
   // the page just opens her.
@@ -104,62 +59,74 @@ export default function App() {
       <Header onGetQuote={() => setIsChatOpen(true)} />
 
       <main>
-        {/* Hero. Dark grounds across the site are `shade`, a deep brand rather
-            than a neutral black, so the brand hue reads as atmosphere where
-            `brand` itself would have no contrast. */}
-        <section ref={heroRef} className="relative bg-shade text-white overflow-hidden">
-          {/* Blurred and scaled past the edges: the photo is texture here, not a
-              subject. Unblurred, the lettering on the booth banner reads through
-              the scrim and fights the headline. */}
-          <img
-            ref={heroBgRef}
-            src={heroImg}
-            alt=""
-            aria-hidden="true"
-            className="absolute inset-0 w-full h-full object-cover opacity-[0.6] blur-[2px] scale-110 will-change-transform"
-          />
-          {/* Sits over the still and replaces it when present. Same treatment,
-              so the hero looks the same whether or not the clip loads. */}
-          <ScrollVideo
-            src={HERO_VIDEO}
-            frameRef={heroRef}
-            className="absolute inset-0 w-full h-full object-cover opacity-[0.16] blur-[6px] scale-110"
-          />
-          <div
-            ref={heroContentRef}
-            className="relative max-w-4xl mx-auto px-5 sm:px-8 py-12 sm:py-14 lg:py-16 text-center will-change-transform"
-          >
-            <p className="animate-fade-up font-body text-[10px] sm:text-xs font-bold uppercase tracking-[0.14em] sm:tracking-[0.22em] text-brand-light mb-6">
-              Marin County · San Francisco · Santa Rosa
-            </p>
+        {/* Hero. Paper ground shared with the header so the two read as one
+            opening spread: words on the left, the illustration on the right.
+            Below lg the text column dissolves (`contents`) so the picture can
+            slot in under the headline and still show on the first screen. */}
+        <section className="relative bg-paper text-berry overflow-hidden">
+          <div className="max-w-7xl mx-auto px-5 sm:px-8 pt-6 pb-12 sm:pt-8 lg:pt-6 lg:pb-16 grid lg:grid-cols-[1fr_1.1fr] items-center text-center lg:text-left lg:gap-4">
+            <div className="contents lg:block">
+              <h1 className="order-1 animate-fade-up-1 relative font-display font-extrabold text-berry text-[2.6rem] min-[400px]:text-[3rem] sm:text-[4.25rem] lg:text-[4.5rem] xl:text-[5.25rem] leading-[0.98] tracking-[-0.025em] mb-6 sm:mb-7">
+                The Art <span className="font-semibold">of</span>
+                <Sparks className="absolute -top-8 sm:-top-10 right-[4%] sm:right-[10%] lg:right-auto lg:left-[63%] w-9 h-9 sm:w-11 sm:h-11 text-sun" />
+                <br />
+                <span className="relative inline-block whitespace-nowrap">
+                  Face Painting
+                  <BrushUnderline className="absolute left-[12%] -bottom-3 sm:-bottom-4 w-[72%] h-3 sm:h-4 text-sun" />
+                </span>
+              </h1>
 
-            <h1 className="animate-fade-up-1 poster text-[3.25rem] sm:text-[5rem] lg:text-[6.75rem] mb-7">
-              Face
-              <br />
-              Painting
-            </h1>
+              <p className="order-3 animate-fade-up-2 font-body text-base sm:text-lg text-berry/80 leading-relaxed [text-wrap:balance] max-w-md mx-auto lg:mx-0 mb-7 sm:mb-9">
+                Creative, professional and fun face painting for birthdays,
+                schools, corporate events, festivals and more across the Bay Area.
+              </p>
 
-            <p className="animate-fade-up-2 font-body text-base sm:text-lg text-white/70 leading-relaxed max-w-xl mx-auto mb-9">
-              For Bay Area birthdays, school carnivals, festivals, and company
-              picnics. Tell Sky your date and she'll check the calendar while
-              you're here.
-            </p>
+              <div className="order-4 animate-fade-up-3 flex flex-col sm:flex-row gap-3 sm:gap-4 justify-center lg:justify-start w-full max-w-sm sm:max-w-none mx-auto lg:mx-0">
+                <button onClick={openBooking} className="btn !text-base !px-7 !py-4 bg-brand text-white hover:bg-brand-dark shadow-lift">
+                  <CalendarIcon className="w-5 h-5" />
+                  Book your event
+                </button>
+                <a href="#gallery" className="btn !text-base !px-7 !py-4 border-[1.5px] border-berry text-berry hover:bg-berry hover:text-paper">
+                  <PlayIcon className="w-4 h-4" />
+                  See our work
+                </a>
+              </div>
 
-            <div className="animate-fade-up-3 flex flex-col sm:flex-row gap-3 justify-center">
-              <button onClick={openBooking} className="btn-accent">
-                Check your date
-              </button>
-              <a href="#gallery" className="btn-onDark">
-                See the work
-              </a>
+              <p className="order-5 animate-fade-up-3 font-body text-sm text-berry/60 mt-5 sm:mt-6">
+                Or text{' '}
+                <a href="sms:4159919374" className="font-semibold text-berry hover:text-brand-deep transition-colors">
+                  415-991-9374
+                </a>
+              </p>
+
+              <div className="order-6 animate-fade-up-3 mt-8 sm:mt-10 flex flex-wrap items-center justify-center lg:justify-start gap-x-5 gap-y-3 text-berry">
+                <a
+                  href="https://www.instagram.com/facepaintingca/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Face Painting California on Instagram"
+                  className="hover:text-brand-deep transition-colors"
+                >
+                  <InstagramIcon className="w-6 h-6" />
+                </a>
+                <span className="hidden sm:block w-px h-8 bg-berry/20" aria-hidden="true" />
+                <p className="flex items-center gap-2 whitespace-nowrap font-body text-[13px] sm:text-sm font-medium text-berry/80">
+                  <MapPinIcon className="w-5 h-5 shrink-0 text-berry" />
+                  Marin County · San Francisco · Santa Rosa
+                </p>
+              </div>
             </div>
 
-            <p className="animate-fade-up-3 font-body text-sm text-white/45 mt-8">
-              Or text{' '}
-              <a href="sms:4159919374" className="font-semibold text-white hover:text-brand-light transition-colors">
-                415-991-9374
-              </a>
-            </p>
+            <div className="order-2 lg:order-none animate-fade-up-2 relative mb-6 lg:mb-0">
+              <Sparks className="absolute top-[14%] left-[58%] w-9 h-9 text-sun hidden sm:block" />
+              <img
+                src={heroIllustration}
+                alt="Illustration of the artist painting a pink butterfly on a smiling girl's face"
+                width="1381"
+                height="1139"
+                className="w-full max-w-[300px] min-[400px]:max-w-[340px] sm:max-w-[440px] lg:max-w-none mx-auto"
+              />
+            </div>
           </div>
         </section>
 
