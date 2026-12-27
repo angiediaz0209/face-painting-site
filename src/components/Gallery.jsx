@@ -10,17 +10,27 @@ import superheroImg from '../assets/designs/superhero-new.jpg';
 import skullImg from '../assets/designs/skull-art.jpg';
 import birthdayImg from '../assets/designs/birthday.jpg';
 import setupImg from '../assets/designs/setup.jpg';
+import princessCrownImg from '../assets/designs/princess-crown.jpg';
+import rainbowButterflyImg from '../assets/designs/rainbow-butterfly.jpg';
+import flashHeroImg from '../assets/designs/flash-hero.jpg';
+import batMaskImg from '../assets/designs/bat-mask.jpg';
 
 // Shown until (and unless) owner-uploaded photos load from the dashboard.
+// Every fifth photo (0, 5, 10) gets the large mosaic tile, so the strongest
+// shots sit there, and look-alike designs are kept apart.
 const fallbackImages = [
+  { src: princessCrownImg, alt: 'Pink princess crown face paint with gold glitter' },
   { src: butterflyImg, alt: 'Butterfly face paint' },
   { src: tigerImg, alt: 'Tiger face paint' },
   { src: princessImg, alt: 'Princess face paint' },
   { src: rainbowImg, alt: 'Rainbow face paint' },
+  { src: flashHeroImg, alt: 'The Flash superhero mask face paint' },
   { src: unicornImg, alt: 'Unicorn face paint' },
+  { src: rainbowButterflyImg, alt: 'Rainbow butterfly face paint' },
   { src: superheroImg, alt: 'Superhero face paint' },
   { src: skullImg, alt: 'Skull art face paint' },
   { src: birthdayImg, alt: 'Birthday party face painting' },
+  { src: batMaskImg, alt: 'Bat mask face paint with a sunset forehead' },
   { src: setupImg, alt: 'Face painting setup' },
 ];
 
