@@ -1,15 +1,12 @@
 import { useState, useEffect, useCallback } from 'react';
 import Reveal from './Reveal';
 
-import butterflyImg from '../assets/designs/butterfly.jpg';
 import tigerImg from '../assets/designs/tiger.jpg';
 import princessImg from '../assets/designs/princess.jpg';
 import rainbowImg from '../assets/designs/rainbow.jpg';
 import unicornImg from '../assets/designs/unicorn.jpg';
 import superheroImg from '../assets/designs/superhero-new.jpg';
-import skullImg from '../assets/designs/skull-art.jpg';
 import birthdayImg from '../assets/designs/birthday.jpg';
-import setupImg from '../assets/designs/setup.jpg';
 import princessCrownImg from '../assets/designs/princess-crown.jpg';
 import rainbowButterflyImg from '../assets/designs/rainbow-butterfly.jpg';
 import flashHeroImg from '../assets/designs/flash-hero.jpg';
@@ -20,18 +17,15 @@ import batMaskImg from '../assets/designs/bat-mask.jpg';
 // shots sit there, and look-alike designs are kept apart.
 const fallbackImages = [
   { src: princessCrownImg, alt: 'Pink princess crown face paint with gold glitter' },
-  { src: butterflyImg, alt: 'Butterfly face paint' },
   { src: tigerImg, alt: 'Tiger face paint' },
   { src: princessImg, alt: 'Princess face paint' },
   { src: rainbowImg, alt: 'Rainbow face paint' },
-  { src: flashHeroImg, alt: 'The Flash superhero mask face paint' },
   { src: unicornImg, alt: 'Unicorn face paint' },
+  { src: flashHeroImg, alt: 'The Flash superhero mask face paint' },
   { src: rainbowButterflyImg, alt: 'Rainbow butterfly face paint' },
   { src: superheroImg, alt: 'Superhero face paint' },
-  { src: skullImg, alt: 'Skull art face paint' },
   { src: birthdayImg, alt: 'Birthday party face painting' },
   { src: batMaskImg, alt: 'Bat mask face paint with a sunset forehead' },
-  { src: setupImg, alt: 'Face painting setup' },
 ];
 
 /** A tile that fades its photo in on load, so the grid fills smoothly. */
