@@ -1,7 +1,7 @@
 import { useState, useEffect, useCallback } from 'react';
 import Reveal from './Reveal';
 
-import tigerImg from '../assets/designs/tiger.jpg';
+import tigerUnicornImg from '../assets/designs/tiger-unicorn.jpg';
 import princessImg from '../assets/designs/princess.jpg';
 import rainbowImg from '../assets/designs/rainbow.jpg';
 import unicornImg from '../assets/designs/unicorn.jpg';
@@ -17,7 +17,7 @@ import batMaskImg from '../assets/designs/bat-mask.jpg';
 // shots sit there, and look-alike designs are kept apart.
 const fallbackImages = [
   { src: princessCrownImg, alt: 'Pink princess crown face paint with gold glitter' },
-  { src: tigerImg, alt: 'Tiger face paint' },
+  { src: tigerUnicornImg, alt: 'Woman in tiger face paint beside a girl with a unicorn design' },
   { src: princessImg, alt: 'Princess face paint' },
   { src: rainbowImg, alt: 'Rainbow face paint' },
   { src: unicornImg, alt: 'Unicorn face paint' },
