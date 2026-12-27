@@ -4,6 +4,7 @@ import mariposaLogo from '../assets/designs/clients/mariposa-school.png';
 import mtSchoolLogo from '../assets/designs/clients/mtschool_logo.svg';
 import lionsLogo from '../assets/designs/clients/Lions_Clubs_International_logo.svg.webp';
 import jccLogo from '../assets/designs/clients/jcc-logo.svg';
+import sanRafaelLogo from '../assets/designs/clients/san-rafael-logo.png';
 
 const clients = [
   { name: 'Pixie Park', logo: pixieLogo },
@@ -11,6 +12,8 @@ const clients = [
   { name: 'Mountain School', logo: mtSchoolLogo },
   { name: 'Lions Club International', logo: lionsLogo },
   { name: 'JCC', logo: jccLogo, darkBg: true },
+  // Wordmark is nearly 4:1, so it gets a wider tile to stay legible.
+  { name: 'City of San Rafael', logo: sanRafaelLogo, wide: true },
 ];
 
 export default function Clients() {
@@ -39,7 +42,7 @@ export default function Clients() {
             {clients.map((client) => (
               <div
                 key={client.name}
-                className={`shrink-0 h-20 w-36 sm:h-24 sm:w-44 flex items-center justify-center transition-transform duration-300 hover:scale-105 ${
+                className={`shrink-0 h-20 sm:h-24 ${client.wide ? 'w-48 sm:w-60' : 'w-36 sm:w-44'} flex items-center justify-center transition-transform duration-300 hover:scale-105 ${
                   client.darkBg ? 'bg-shade rounded-xl p-3.5' : ''
                 }`}
               >
